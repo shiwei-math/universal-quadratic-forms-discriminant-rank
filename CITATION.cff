@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results or the verification code."
+title: "Ranks of universal quadratic forms and the discriminant of a totally real field"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Shiwei
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
+    email: zabc@njtech.edu.cn
+    orcid: "https://orcid.org/0009-0001-2523-700X"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: MIT
+keywords:
+  - universal quadratic forms
+  - totally real fields
+  - signed indecomposables
+  - codifferent
+  - regulator
+  - simplest cubic fields
+preferred-citation:
+  type: unpublished
+  title: "Ranks of universal quadratic forms and the discriminant of a totally real field"
+  authors:
+    - family-names: Chen
+      given-names: Shiwei
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: zabc@njtech.edu.cn
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  month: 12
+  notes: "Preprint, December 19, 2026."

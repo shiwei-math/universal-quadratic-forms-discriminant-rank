@@ -1,0 +1,1147 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Ranks of universal quadratic forms and the
+ discriminant of a totally real field},pdfauthor={Shiwei Chen},
+ pdfsubject={Universal quadratic forms and signed indecomposables}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\diff}{\mathfrak D}
+\newcommand{\ia}{\mathfrak a}
+\newcommand{\ib}{\mathfrak b}
+\newcommand{\ic}{\mathfrak c}
+\newcommand{\ip}{\mathfrak p}
+\newcommand{\mcl}{m_{\rm cl}}
+\newcommand{\mdiag}{m_{\rm diag}}
+\newcommand{\Mcl}{M_{\rm cl}}
+\newcommand{\Mdiag}{M_{\rm diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\At}{At}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\Flt}{Flt}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\string:#1}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\title[Universal quadratic forms and discriminants]
+ {Ranks of universal quadratic forms and the discriminant
+ of a totally real field}
+\author{Shiwei Chen}
+\address{Nanjing Tech University, Nanjing 211816, China}
+\email{zabc@njtech.edu.cn}
+\thanks{ORCID \href{https://orcid.org/0009-0001-2523-700X}{0009-0001-2523-700X}}
+\date{December 19, 2026}
+\subjclass[2020]{11E12, 11E20, 11H06, 11R80}
+\keywords{Universal quadratic forms, totally real fields, indecomposables,
+ codifferent, regulator, simplest cubic fields}
+
+\begin{abstract}
+In every fixed degree \(e\ge 2\), the maximum of the least rank of a
+classical universal quadratic form over totally real fields of discriminant
+at most \(X\) is \(X^{1/2+o(1)}\). The same holds for diagonal forms.
+We combine Yatsyna's lower bound with a diagonal construction of rank
+\(\ll_e\sqrt D\,(\log(2D))^{C_e}\) for every field of discriminant \(D\).
+We count ideal divisors of bounded elements of the codifferent, using
+proper subfields to control short vectors in inverse ideals. The number of
+signed indecomposables modulo square units, summed over all ordinary
+ideal classes, is \(D^{1/2+o(1)}\). Allowing arbitrary integral cross
+coefficients gives a rank bound
+\(\ll_e D^{1/4}\sqrt{1+R_K}\,(\log(2D))^{C'_e}\), where \(R_K\) is the
+regulator. On the Shanks cubic fields with the defining power integral
+basis, we represent the triangle of Kala and Tinkov\'a in rank linear in
+the parameter. The unrestricted and classical minima on this family have
+orders \(D^{1/4}\) and \(D^{1/2}\), respectively.
+\end{abstract}
+
+\maketitle
+
+\section{Ranks and orbit counts}\label{sec:intro}
+
+Fix a degree \(e\ge 2\). Let \(K\) be totally real of degree \(e\),
+with maximal order \(\OO=\OO_K\), discriminant \(D\), regulator \(R_K\)
+and ordinary class number \(h_K\). Write \(\OO^+\) for the strictly
+totally positive integers of \(K\), and put \(L_X=\log(2X)\).
+All quadratic forms are homogeneous, with coefficients in \(\OO\),
+and positive definite at every real place. A form is \emph{universal}
+if it represents every element of \(\OO^+\). It is \emph{classical}
+if the bilinear form
+\[
+ B_Q(x,y)=\tfrac12\big(Q(x+y)-Q(x)-Q(y)\big)
+\]
+is integral, equivalently if the mixed coefficients lie in \(2\OO\).
+
+Write \(m(\OO),\mcl(\OO),\mdiag(\OO)\) for the minimum ranks of
+universal forms on free modules in the unrestricted, classical and
+diagonal categories, respectively. They are in nondecreasing order.
+In the unrestricted category \(Q\) is still integer-valued. All our
+constructions are free. The lower bounds on unrestricted and classical
+ranks used below hold also for quadratic lattices on projective modules,
+with the corresponding integrality conditions on \(Q\) or \(B_Q\).
+
+\subsection{The worst discriminant exponent}
+Let \(\Mcl(X)\) and \(\Mdiag(X)\) be the maxima of the respective
+minima over isomorphism classes of such \(K\) with \(D\le X\). The
+degree is held fixed. These sets of fields are finite by Hermite's
+theorem and nonempty for sufficiently large \(X\).
+
+\begin{mainthm}\label{thm:A}
+For every such \(K\) the least rank of a diagonal universal form satisfies
+\begin{equation}\label{eq:diagonal}
+ \mdiag(\OO)\ll_e \sqrt D\,L_D^{C_e}.
+\end{equation}
+As a corollary of \eqref{eq:diagonal} and Yatsyna's
+Theorem~1.1(i) \cite{Y}, one has, for all sufficiently large \(X\),
+\begin{equation}\label{eq:max}
+ \sqrt X\ll_e \Mcl(X)\le \Mdiag(X)\ll_e \sqrt X\,L_X^{C_e}.
+\end{equation}
+In particular
+\[
+ \lim_{X\to\infty}\frac{\log\Mcl(X)}{\log X}
+ =\lim_{X\to\infty}\frac{\log\Mdiag(X)}{\log X}=\tfrac12 .
+\]
+The same conclusions for the maxima hold on restricting to cyclic
+fields of prime conductor.
+\end{mainthm}
+
+The lower estimate in \eqref{eq:max} uses a family of fields.
+It makes no assertion of a matching lower bound for each field.
+The logarithmic exponents in this paper are explicit and large.
+One possible choice is
+\begin{equation}\label{eq:exponents}
+ a_e=16e^2+1,\qquad C_e=e(2^{e a_e}+2^{a_e}),\qquad
+ C'_e=(C_e+1)/2 .
+\end{equation}
+
+\subsection{All signatures and ideal classes}
+Let \(U=\OO^\times\), \(U^+=U\cap\OO^+\), \(U^2=\{u^2:u\in U\}\),
+and let \(\sgn\) denote the vector of signs under the \(e\) real
+embeddings. Put \(t=\abs{\sgn U}\). For a nonzero fractional ideal \(J\)
+write \(\At(J)\) for the set of all \(0\ne\alpha\in J\) that admit
+no expression \(\alpha=\beta+\gamma\) in \(J\) with
+\(\sgn\beta=\sgn\gamma=\sgn\alpha\). These are the \emph{signed
+indecomposables} or \emph{atoms} of \(J\). Write \(\At^+(J)\) for
+those in the positive orthant. Choose one \(J\) per ordinary ideal
+class and set
+\[
+ A(K)=\sum_{[J]\in\Cl(K)}\#\big(\At(J)/U^2\big),\qquad
+ a^+(J)=\#\big(\At^+(J)/U^2\big).
+\]
+Multiplication by a field element taking \(J\) to another representative
+permutes orthants and commutes with the square units. Thus \(A(K)\)
+is well defined, and \(a^+(J)\) is well defined on \emph{narrow} classes.
+
+\begin{mainthm}\label{thm:B}
+With one representative per ordinary class and all orthants as above,
+\begin{gather}
+ A(K)=t\sum_{[I]^+\in\Cl^+(K)}a^+(I),\qquad
+ \frac{h_K^+}{h_K}=[U^+:U^2]=\frac{2^e}{t},\label{eq:narrow}\\
+ \frac{h_K R_K}{L_D^{e-1}}\ll_e A(K)\ll_e\sqrt D\,L_D^{C_e}.
+ \label{eq:all}
+\end{gather}
+Along every fixed-degree sequence with \(D\to\infty\),
+\(A(K)=D^{1/2+o(1)}\).
+\end{mainthm}
+
+Here \(h_K^+=\#\Cl^+(K)\). The last conclusion uses Brauer--Siegel
+for the lower exponent, with no effective uniform threshold asserted.
+The upper bound applies to \(a^+(\OO)\) separately. The lower bound
+counts all classes and signs together.
+
+\subsection{Unrestricted rank}
+The cost of representing a set of indecomposables can be much smaller
+than its cardinality. This happens when its elements can be written
+as pairwise sums from short lists.
+
+\begin{mainthm}\label{thm:C}
+For every such \(K\),
+\begin{equation}\label{eq:reg}
+ m(\OO)\ll_e D^{1/4}\sqrt{1+R_K}\,L_D^{C'_e}.
+\end{equation}
+For the Shanks family, let \(a\ge1\) be an integer, let \(\rho\) be the
+largest root of
+\[
+ f_a(X)=X^3-aX^2-(a+3)X-1,
+\]
+and assume \(K=\Q(\rho)\) and \(\OO=\Z[\rho]\). Then
+\(D=(a^2+3a+9)^2\) and \(m(\OO)\le 32(3(a+1)+2)\).
+Together with the bounds of Kala and Tinkov\'a \cite[Theorem~1.1]{KT},
+this gives, for \(a\ge21\),
+\begin{align}
+ \frac{\sqrt{a^2+3a+8}}{3\sqrt 2}
+ &\le m(\OO)\le 32(3(a+1)+2),\label{eq:sh-gen}\\
+ \frac{a^2+3a+8}{6}
+ &\le \mcl(\OO)\le\mdiag(\OO)\le 3(a^2+3a+6).\label{eq:sh-cl}
+\end{align}
+Consequently, along this family as \(a\to\infty\),
+\[
+ m(\OO)\asymp D^{1/4},\qquad
+ \mcl(\OO)\asymp\mdiag(\OO)\asymp D^{1/2},\qquad
+ \frac{\mcl(\OO)}{m(\OO)}\asymp D^{1/4}.
+\]
+\end{mainthm}
+
+The ratio is thus unbounded, even if one allows nonfree classical
+competitors. The linear construction uses the specific integral basis
+in the theorem. For general fields \eqref{eq:reg} retains the regulator.
+Whether one can obtain a uniform fourth-root upper exponent for
+unrestricted rank without this factor is left open.
+
+\subsection{Prior results and method}
+In degree two the upper exponent \(1/2\) was already obtained by
+Blomer and Kala \cite[Theorems~2 and 10]{BK} using semiconvergents.
+See also Kala's survey \cite[\S5 and Corollary~6.2]{Kala}.
+In general degree Kala and Yatsyna \cite[Theorems~5--6]{KY} bound the
+norm of a positive indecomposable by \(D\) and construct a diagonal
+universal form of rank \(O_e(D L_D^{e-1})\). Kala and Tinkov\'a
+\cite[Proposition~7.1]{KT} group indecomposables modulo square units
+in a diagonal construction. Kala and Man
+\cite[Theorems~3.4--3.5 and Corollary~3.6]{KM} relate ranks to counts
+modulo positive units, accounting for the signature index. These
+results already give the passage from an orbit bound to a diagonal
+rank bound. We give a midpoint argument that also works when many
+indecomposables share the same variables.
+
+Man, Pezlar and Yatsyna \cite[proof of Theorem~1.7]{MPY} use flatness
+to obtain a signed codifferent witness for indecomposables in orders.
+We retain the entire product of the atom and its witness. It determines
+an integral ideal of which one divisor recovers the original ideal class.
+The main estimate is a bound for moments of the number of these divisors.
+For divisors of small norm, short vectors in the inverse ideal must lie
+in proper subfields. The relative degree supplies the power of the norm
+needed to sum their contributions.
+
+Yatsyna \cite[Theorem~1.1 and Corollary~1.2]{Y} proves unboundedness
+in every degree and gives both the classical and unrestricted lower
+bounds on the prime-conductor family. We use the classical lower bound
+in Theorem~\ref{thm:A}. For Theorem~\ref{thm:C}, the Shanks list,
+the two rank lower bounds and the quadratic-in-\(a\) diagonal
+construction are due to Kala and Tinkov\'a
+\cite[Theorems~1.1--1.2, Lemma~5.1 and \S\S7.1--7.2]{KT}.
+Our upper construction represents their triangular list with three
+forms on modules of coordinate sum zero. Gil-Mu\~noz and Tinkov\'a
+\cite[Proposition~6.12]{GMT} treat a different index-three situation.
+
+Several related questions have different quantifiers. Kala and Roy
+\cite[Theorem~1.1]{KR} recover the field from the additive semigroup
+of positive integers. Kala, Man, Visser and Yatsyna
+\cite[Theorems~1.1, 1.3 and 1.4]{KMVY} give explicit representation
+thresholds in rank at least five and universality criteria for real
+quadratic fields. Dot \cite[Theorem~1]{Dot} treats Kim's octonary form
+over real quadratic orders generated by the fundamental totally positive
+unit. We use invertibility of ideals in the maximal order throughout.
+
+In the December 14, 2026 revision, Kala, Kominers, Oller and Yatsyna
+\cite[Theorems~1.2--1.3]{KKOY} identify
+\(\Q(\sqrt2),\Q(\sqrt3),\Q(\sqrt5)\) as the fields admitting
+universal classical ternary forms. For universal ternary lattices in
+general they prove a degree bound \(<2000\), giving finiteness together
+with the fixed-degree theorem. Our results concern varying rank and
+use no ternary classification. The
+\href{https://github.com/pav10/kitaoka_conjecture}{separate formalization}
+associated with the first version of \cite{KKOY} covers none of the
+proofs here.
+
+\section{A bounded product in the codifferent}\label{sec:product}
+
+Identify \(K\) with its image in \(\R^e\) under the embeddings
+\(\sigma_1,\ldots,\sigma_e\), and write \(x_i=\sigma_i x\).
+An inequality between field elements at all real places will be
+written coordinatewise. The trace pairing is the Euclidean scalar
+product. Let \(\diff\) be the different and \(N\) the absolute ideal
+norm, extended multiplicatively to fractional ideals. For elements we
+write \(Nx=N_{K/\Q}x\), retaining the sign. We have
+\[
+ N\diff=D,\qquad \covol(J)=\sqrt D\,NJ,\qquad
+ J^*=J^{-1}\diff^{-1},\qquad \OO^\vee=\OO^*=\diff^{-1}.
+\]
+The dual formula follows since \(\Tr(\delta J)\subseteq\Z\) is
+equivalent to \(\delta J\subseteq\OO^\vee\).
+
+\subsection{An empty box}
+For \(\alpha\in\At(\OO)\), the October 2026 argument of Man, Pezlar
+and Yatsyna \cite[proof of Theorem~1.7]{MPY} gives
+\(0\ne\delta\in\OO^\vee\) with
+\(\sum_i\abs{\alpha_i\delta_i}\le\Flt(e)\), where \(\Flt(e)\)
+is the flatness constant. We give an elementary version for arbitrary
+fractional ideals. Its basis estimates will also serve in the proof
+of \eqref{eq:reg}.
+
+\begin{lemma}\label{lem:basis}
+A full Euclidean lattice \(M\subset\R^e\) admits a basis \(v_i\)
+with orthogonalized vectors \(v_i^*\) of lengths \(h_i\) such that
+\[
+ v_i=v_i^*+\sum_{j<i}\mu_{ij}v_j^*,\quad
+ \abs{\mu_{ij}}\le\tfrac12,\qquad
+ h_{i+1}^2\ge\tfrac34 h_i^2\quad(i<e).
+\]
+Its covering radius is at most
+\(\tfrac12(\sum_i h_i^2)^{1/2}\) and its dual contains a vector
+of length \(1/h_e\).
+\end{lemma}
+
+\begin{proof}
+After choosing a primitive prefix, project off its real span. The
+projection is a lattice, as can be seen by extending the prefix to a
+basis. A shortest nonzero vector in the projection is primitive there,
+so a lift extends the primitive prefix. Reduce the lift by earlier
+basis vectors in reverse order to obtain the stated bounds on
+\(\mu_{ij}\). The projection of \(v_{i+1}\) off the first \(i-1\)
+vectors has squared length \(h_{i+1}^2+\mu_{i+1,i}^2 h_i^2\),
+at least \(h_i^2\) by minimality. To approximate any point, subtract
+integer multiples of \(v_e,\ldots,v_1\) in that order, rounding along
+each orthogonal axis. The error along axis \(i\) is at most \(h_i/2\).
+Finally \(v_e^*/h_e^2\) pairs to one with \(v_e\) and to zero with
+the other basis vectors.
+\end{proof}
+
+\begin{lemma}[Signed witness]\label{lem:witness}
+If \(\alpha\in\At(J)\), there is a nonzero
+\(\delta\in J^{-1}\diff^{-1}\) such that
+\begin{equation}\label{eq:witness}
+       \norm{\alpha\delta}_\infty\le B_e,\qquad B_e=e2^e .
+\end{equation}
+No sign condition is imposed on \(\delta\).
+\end{lemma}
+
+\begin{proof}
+Divide each coordinate of \(J\) by the corresponding \emph{signed}
+coordinate of \(\alpha\). The lattice
+\(M=\diag(\alpha_i^{-1})J\) misses the open cube \((0,1)^e\).
+Indeed, a point there would lift to \(\beta\in J\) with
+\(\beta,\alpha-\beta\) both of signature \(\sgn\alpha\).
+The center of the cube is at distance at least \(1/2\) from \(M\).
+Lemma~\ref{lem:basis} gives
+\[
+ 1\le\sum_i h_i^2\le e(4/3)^{e-1}h_e^2 .
+\]
+The dual vector of length \(1/h_e\le\sqrt e(2/\sqrt3)^{e-1}\)
+belongs to \(M^*=\diag(\alpha_i)J^{-1}\diff^{-1}\), as required.
+\end{proof}
+
+\subsection{Recovering the class from a divisor}
+For \(B>0\) set
+\[
+ \mathcal G(B)=\{\gamma\in\OO^\vee\setminus\{0\}:
+                        \norm{\gamma}_\infty\le B\},\qquad
+ I_\gamma=(\gamma)\diff.
+\]
+This is an integral ideal for every \(\gamma\in\mathcal G(B)\),
+and \(NI_\gamma=D\abs{N\gamma}\le B^eD\). Write \(\tau_K(I)\)
+for the number of integral ideal divisors of \(I\). We shall also
+need a set containing a neighborhood of each positive atom,
+\[
+ \mathcal F(B)=\{\beta\in\OO^+:\ \beta\delta\in\mathcal G(B)
+                   \text{ for some }\delta\in\OO^\vee\}.
+\]
+It is stable under \(U^+\), by inverse rescaling of the witness.
+If \(\alpha\in\At^+(\OO)\) and \(0<\beta_i\le c\alpha_i\) for all
+\(i\), with \(\beta\in\OO\), then \(\beta\in\mathcal F(cB_e)\).
+
+\begin{proposition}\label{prop:charge}
+One has
+\begin{align}
+ A(K)&\le 2^e\sum_{\gamma\in\mathcal G(B_e)}\tau_K(I_\gamma),
+ \label{eq:charge}\\
+ \#\big(\mathcal F(B)/U^2\big)
+ &\le 2^e\sum_{\gamma\in\mathcal G(B)}\tau_K(I_\gamma).
+ \label{eq:near-charge}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Take \(\alpha\in\At(J)\) for a representative in the definition of
+\(A(K)\). With \(\delta\) as in Lemma~\ref{lem:witness}, the product
+\(\gamma=\alpha\delta\) belongs to \(\mathcal G(B_e)\), and
+\begin{equation}\label{eq:factor}
+ I_\gamma=L C,\qquad L=(\alpha)J^{-1},\qquad C=(\delta)J\diff .
+\end{equation}
+Both factors are integral. A divisor \(L\mid I_\gamma\) fixes the
+ordinary class \([J]=[L]^{-1}\) and hence the actual representative
+\(J\). The possible elements \(\alpha\) generate \(LJ\).
+If there are any, they differ by units, so by Dirichlet's unit theorem
+they contribute at most \([U:U^2]=2^e\) orbits across all signatures.
+This counts a divisor only once across classes, even when it is
+nonprincipal. Summing proves \eqref{eq:charge}. Apply the same argument
+to \(J=\OO\) and an arbitrary witness for \(\beta\in\mathcal F(B)\)
+to obtain \eqref{eq:near-charge}.
+\end{proof}
+
+\section{A divisor average in a fixed box}\label{sec:average}
+
+\begin{proposition}\label{prop:moment}
+For \(B>0\) and an integer \(k\ge1\), put \(A=k(16e^2+1)\) and
+\(C(e,k)=e(2^{eA}+2^A)\). Uniformly in the field,
+\begin{equation}\label{eq:moment}
+  \sum_{\gamma\in\mathcal G(B)}\tau_K(I_\gamma)^k
+     \ll_{e,k,B} \sqrt D\,L_D^{C(e,k)} .
+\end{equation}
+\end{proposition}
+
+\subsection{Dual lattice points}
+For a lattice \(M\) let \(P(M)=\#\{v\in M:\norm v_2\le1\}\).
+
+\begin{lemma}\label{lem:poisson}
+For every full lattice \(M\subset\R^e\),
+\[
+ \#\{w\in M^*:\norm w_\infty\le B\}
+   \ll_{e,B}\covol(M)P(M).
+\]
+\end{lemma}
+
+\begin{proof}
+On the indicated box, \(1\le\exp(\pi eB^2)\exp(-\pi\norm w_2^2)\).
+Poisson summation gives
+\[
+ \sum_{w\in M^*}\exp(-\pi\norm w_2^2)
+   =\covol(M)\sum_{v\in M}\exp(-\pi\norm v_2^2).
+\]
+Cover the ball of radius \(j+1\) by \(O_e((j+1)^e)\) cells of
+diameter at most one. Subtraction of one lattice point in each occupied
+cell bounds its count by \(P(M)\). Sum over the shells
+\(j\le\norm v_2<j+1\) with weights \(\exp(-\pi j^2)\).
+\end{proof}
+
+Every nonzero \(v\in\OO\) has \(\norm v_2^2\ge e\abs{Nv}^{2/e}\ge e\).
+Hence \(P(\OO)=1\) and \(\#\mathcal G(B)\ll_{e,B}\sqrt D\).
+Already \(\tau_K(I)\le\tau_{\Z}(NI)^e\) gives a bound
+\(O_{e,k,B,\eps}(D^{1/2+\eps})\) in \eqref{eq:moment}. Indeed, at
+each rational prime the at most \(e\) exponents in \(I\) are bounded
+by its exponent in \(NI\). We now refine the estimate by averaging.
+
+For an integral ideal \(\ia\), the condition \(\ia\mid I_\gamma\)
+means \(I_\gamma\subseteq\ia\), or
+\(\gamma\in\ia\diff^{-1}=(\ia^{-1})^*\).
+Lemma~\ref{lem:poisson} thus gives
+\begin{equation}\label{eq:inverse}
+ \#\{\gamma\in\mathcal G(B):\ia\mid I_\gamma\}
+   \ll_{e,B}\frac{\sqrt D}{N\ia}P(\ia^{-1}).
+\end{equation}
+The number of short vectors in the inverse ideal now depends on \(\ia\).
+
+\subsection{Small divisors}
+Set \(\theta=1/(4e^2)\) and \(Y=D^\theta\). We may assume \(D\)
+large enough in terms of \(e,B\) that \(B^eD\le D^2\) and
+\((2D^\theta)^{e(e-1)}<D\). Bounded \(D\) is covered by the
+preceding elementary estimate.
+
+\begin{lemma}\label{lem:truncate}
+If \(NI\le D^2\) for a nonzero integral ideal \(I\), then
+\[
+ \tau_K(I)^k\ll_{e,k}
+   \sum_{\substack{\ia\mid I\\N\ia\le Y}}\tau_K(\ia)^A ,
+ \qquad A=k(4/\theta+1).
+\]
+\end{lemma}
+
+\begin{proof}
+Count prime ideal factors with multiplicity. At most \(4/\theta\)
+have norm greater than \(Y^{1/2}\). Put those aside. From the others
+form successive products, ending each group as soon as its norm reaches
+\(Y^{1/2}\). Each product has norm at most \(Y\), and there are at most
+\(4/\theta+1\) groups including a possible final smaller product.
+By submultiplicativity the removed factors cost at most
+\(2^{4k/\theta}\). The remaining contribution is bounded by the
+largest divisor count among the groups raised to \(A\), allowing
+the unit ideal for an empty list.
+\end{proof}
+
+\subsection{Short vectors in subfields}
+For each proper subfield \(\Q\subseteq F\subsetneq K\) let
+\(\ib_F=\ib_F(\ia)\) be defined by
+\[
+     \ib_F^{-1}=\ia^{-1}\cap F .
+\]
+This is an \(\OO_F\)-module between \(\OO_F\) and \(q^{-1}\OO_F\),
+where \(q=N\ia\), since \(q\OO\subseteq\ia\) by the order of the
+additive quotient. In particular \(\ib_F\) is an integral ideal.
+Extending the intersection to \(\OO\) and inverting gives
+\(\ia\subseteq\ib_F\OO\), that is, \(\ib_F\OO\mid\ia\).
+
+\begin{lemma}\label{lem:subfields}
+For \(N\ia\le Y\) one has
+\[
+ P(\ia^{-1})\ll_e\sum_{\Q\subseteq F\subsetneq K} N_F\ib_F.
+\]
+\end{lemma}
+
+\begin{proof}
+If \(v\in\ia^{-1}\) has \(\norm v_2\le1\), then \(qv\) is integral
+and its conjugates have absolute value at most \(q\). If it generated
+\(K\), the discriminant of its power basis would give
+\[
+ D\le\abs{\operatorname{disc}(\Z[qv])}
+   =\prod_{i<j}\abs{qv_i-qv_j}^2
+   \le(2q)^{e(e-1)}<D .
+\]
+Thus every such \(v\) lies in a proper subfield, which may depend on
+\(v\). There are \(O_e(1)\) subfields, by the normal closure of degree
+at most \(e!\). In \(F\), split \(\ib_F^{-1}\) into its \(N_F\ib_F\)
+cosets modulo \(\OO_F\). Distinct points in a coset differ by a
+nonzero element of \(\OO\), so have distance at least \(\sqrt e\)
+in the embeddings of \(K\). Packing in the unit ball costs \(O_e(1)\)
+points per coset.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:moment}]
+Apply Lemma~\ref{lem:truncate} to the nonzero products in
+\eqref{eq:moment} and interchange the finite sums. We may now include
+the zero point in each lattice count. By \eqref{eq:inverse} it suffices
+to multiply \(\sqrt D\) by a bound for
+\[
+   \sum_{N\ia\le Y}\frac{\tau_K(\ia)^A}{N\ia}P(\ia^{-1}).
+\]
+Use Lemma~\ref{lem:subfields}. For each \(F\) put \(r=[K:F]\ge2\)
+and write \(\ia=(\ib\OO)\ic\) with \(\ib=\ib_F(\ia)\). We have
+\[
+ N_K(\ib\OO)=(N_F\ib)^r,\qquad
+ \tau_K(\ib\OO)\le\tau_F(\ib)^r.
+\]
+For the second inequality, a prime of exponent \(l\) in \(\ib\)
+with ramification indices \(e_i\) contributes
+\(\prod_i(1+e_i l)\le(1+l)^{\sum_i e_i}\le(1+l)^r\).
+Consequently the required sum is at most a constant times
+\begin{equation}\label{eq:subsum}
+ \sum_{\Q\subseteq F\subsetneq K}
+ \left(\sum_{N_F\ib\le Y}
+       \frac{\tau_F(\ib)^{eA}}{(N_F\ib)^{r-1}}\right)
+ \left(\sum_{N_K\ic\le Y}\frac{\tau_K(\ic)^A}{N_K\ic}\right).
+\end{equation}
+Here we enlarged the inner sums to all pairs of ideals within the
+displayed bounds. The factor \(N_F\ib\) from the point count has
+used exactly one of the \(r\) powers of the norm. Even for \(r=2\)
+the remaining weight is harmonic.
+
+For any field \(F\) of degree at most \(e\) and integer \(j\ge1\),
+the Dirichlet series for \(\tau_F^j\) is bounded coefficientwise by
+\(\zeta_F(s)^{2^j}\). At a prime power of exponent \(l\) the claim is
+\[
+ (l+1)^j\le \binom{l+2^j-1}{l}.
+\]
+Encode \((n_1,\ldots,n_j)\in\{0,\ldots,l\}^j\) by the multiset of
+subsets \(\{i:n_i\ge h\}\) for \(1\le h\le l\), retaining empty
+subsets. Index \(i\) occurs exactly \(n_i\) times, so this is injective.
+Taking \(s=1+1/\log(2Y)\) and using the Euler factors gives
+\[
+ \sum_{N_F\ib\le Y}\frac{\tau_F(\ib)^j}{N_F\ib}
+ \le\exp(1)\zeta_F(s)^{2^j}
+ \le\exp(1)\zeta(s)^{e2^j}
+ \ll_{e,j}(\log(2Y))^{e2^j}.
+\]
+Apply this twice in \eqref{eq:subsum}, with \(j=eA,A\). This proves
+\eqref{eq:moment} with the stated exponent.
+\end{proof}
+
+\section{The global count and the diagonal bound}\label{sec:count}
+
+\subsection{Narrow classes and the logarithmic torus}
+Let \(\one=(1,\ldots,1)\) and \(H=\one^\perp\), with orthogonal projection
+\(\pi:\R^e\to H\), and write
+\(\ell(\alpha)=(\log\abs{\alpha_i})_i\) for \(\alpha\ne0\).
+The square-unit log lattice \(\Lambda=\ell(U^2)\) satisfies
+\begin{equation}\label{eq:volume}
+ \operatorname{vol}(H/\Lambda)=2^{e-1}\sqrt e\,R_K .
+\end{equation}
+Indeed the regulator uses one deleted coordinate. Restoring it
+multiplies Euclidean volume by \(\sqrt e\), and squaring units doubles
+each of \(e-1\) independent log vectors.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+For a fixed ordinary representative \(J\) and each signature \(s\),
+choose \(b_s\in K^\times\) of signature \(s\) by weak approximation.
+Multiplication by \(b_s\) takes atoms of signature \(s\) in \(J\)
+bijectively to positive atoms in \(b_sJ\), compatibly with \(U^2\).
+The ideals \(b_sJ,b_{s'}J\) are narrowly equivalent precisely when
+\(s/s'\in\sgn U\). All narrow classes above \([J]\) occur this way,
+each \(t\) times. This proves the first identity in \eqref{eq:narrow}
+and the class-number ratio. The unit index follows from
+\([U:U^2]=2^e\) and \([U:U^+]=t\).
+In particular summing over \emph{all} orthants for a representative
+of every narrow class would multiply \(A(K)\) by \(2^e/t\).
+
+The upper bound in \eqref{eq:all} follows from \eqref{eq:charge}
+and Proposition~\ref{prop:moment} with \(k=1\). The same proof
+using \eqref{eq:near-charge} gives, for later use,
+\begin{equation}\label{eq:near}
+     \#\big(\mathcal F(B)/U^2\big)\ll_{e,B}\sqrt D\,L_D^{C_e}.
+\end{equation}
+
+For the lower bound keep one \(J\) fixed. Given \(x\in H\), consider
+the symmetric box of half-lengths
+\[
+             2(\sqrt D\,NJ)^{1/e}\exp(x_i),\quad 1\le i\le e .
+\]
+Its volume is \(4^e\covol(J)\), so Minkowski's theorem supplies a
+nonzero point of \(J\). In its orthant, among points of \(J\) of no
+greater absolute value in any coordinate, choose one minimizing
+absolute norm. This is a finite nonempty choice and the resulting
+\(\alpha\) is a signed atom, since either summand in a splitting
+would have smaller absolute norm. Also \(\abs{N\alpha}\ge NJ\)
+because \((\alpha)J^{-1}\) is integral.
+
+Write \(b=\log 2+(\log D)/(2e)\). The coordinates of
+\(\ell(\alpha)-x-e^{-1}(\log NJ)\one\) have nonnegative sum and
+are each at most \(b\), hence at least \(-(e-1)b\). Projecting
+orthogonally yields
+\[
+                  \norm{\pi\ell(\alpha)-x}_2\ll_e L_D .
+\]
+Thus balls of radius \(O_e(L_D)\) about the images of the atom
+orbits cover \(H/\Lambda\). Each image of a ball has volume at most
+its Euclidean volume, regardless of overlaps in the quotient.
+By \eqref{eq:volume} this gives \(\gg_e R_K/L_D^{e-1}\) orbits
+for \(J\). Summing over the \(h_K\) classes proves \eqref{eq:all}.
+The orthant was chosen by the lattice point, so this covering argument
+requires the signed count.
+
+Finally, the bounded-degree Brauer--Siegel theorem, as stated for
+example in \cite[Theorem~1.1]{Gr}, gives
+\(\log(h_KR_K)\sim\tfrac12\log D\) as \(D\to\infty\), without a
+normality hypothesis in bounded degree. Taking logarithms of
+\eqref{eq:all} proves the assertion.
+\end{proof}
+
+\subsection{Representing a sum with shared variables}
+We use \(Q^{\perp s}\) for the orthogonal sum of \(s\) copies of \(Q\).
+
+\begin{lemma}[Midpoints]\label{lem:mid}
+Every element of \(\OO^+\) is a sum of positive atoms with at most
+\(2^e\) distinct summands, allowing multiplicities. If \(Q\) represents
+one member of each \(U^2\)-orbit of \(\At^+(\OO)\), then
+\(Q^{\perp(4\cdot 2^e)}\) is universal.
+\end{lemma}
+
+\begin{proof}
+For \(z\in\OO^+\) choose a decomposition into the greatest possible
+number of elements of \(\OO^+\). Among these minimize the sum of
+squared Euclidean lengths of the summands. The trace of \(z\) bounds
+the number of terms since each trace is a positive rational integer,
+and the summands lie in a bounded box. Thus the choices exist.
+Maximality of the length makes every summand an atom. If distinct
+summands \(x,y\) are congruent modulo \(2\OO\), replace them by two
+copies of \((x+y)/2\). The new summands are integral and totally
+positive. The length is unchanged and the cost decreases by
+\(\norm{x-y}_2^2/2\), a contradiction. The number of distinct
+summands is therefore at most \(\#(\OO/2\OO)=2^e\).
+
+By homogeneity \(Q\) represents all square-unit translates. For
+each distinct summand \(x=Q(v)\) with multiplicity \(n\), choose
+\(n=c_1^2+\cdots+c_4^2\) in \(\Z\) by Lagrange's theorem. The vectors
+\(c_i v\) in four separate copies represent \(nx\). Assign disjoint
+copies to distinct \(x\), even when their original representing
+vectors used the same coordinates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Form the diagonal sum of \(\alpha X_\alpha^2\) over one \(\alpha\)
+per square-unit orbit of \(\At^+(\OO)\). Its rank \(a^+(\OO)\) is
+at most \(A(K)\). Lemma~\ref{lem:mid} and \eqref{eq:all} give
+\eqref{eq:diagonal}. This also proves the upper bound in
+\eqref{eq:max}.
+
+For the lower bound we record the hypotheses in
+\cite[Theorem~1.1]{Y}. For a prime \(p\) with
+\[
+              p\equiv1\pmod{2e},\qquad p\ge e^2(e-1),
+\]
+the degree-\(e\) subfield \(K_p\) of \(\Q(\zeta_p)\) is cyclic and
+totally real, with \(D_p=p^{e-1}\). Put
+\(\mu=p^{(e-1)/2}/(2^{e-1}(e-1)!)\). Yatsyna proves
+\[
+  \mcl(\OO_{K_p})\ge\frac{\mu}{e},\qquad
+  m(\OO_{K_p})\ge\frac{\sqrt{\mu-56}}{e}\quad(\mu\ge56),
+\]
+also for lattices. Only the first inequality is needed here.
+By the prime number theorem in arithmetic progressions for the
+fixed modulus \(2e\), for every sufficiently large \(X\) the interval
+\([X^{1/(e-1)}/2,X^{1/(e-1)}]\) contains such a prime above the
+threshold. Then \(2^{1-e}X\le D_p\le X\), proving the lower bound
+even under the prime-conductor restriction. Taking logarithms gives
+the claimed limits.
+\end{proof}
+
+\section{Pairwise sums and a cubic family}\label{sec:pair}
+
+\subsection{An integral form from half-integral weights}
+Let \(s\ge2\), let \(c,b_1,\ldots,b_s\in\OO\), and suppose
+\(w_i=c/2+b_i\) is strictly positive at every embedding. On the
+kernel of the coordinate sum use the form
+\begin{equation}\label{eq:block}
+     Q(z)=\sum_{i=1}^s w_i z_i^2,\qquad
+     z\in\OO^s,\quad \sum_{i=1}^s z_i=0.
+\end{equation}
+The kernel is free of rank \(s-1\). Eliminating \(z_s\) gives
+\[
+   Q=\sum_{i<s}(w_i+w_s)z_i^2
+       +2w_s\sum_{i<j<s}z_i z_j .
+\]
+The coefficients \(c+b_i+b_s\) and \(c+2b_s\) are integral, and
+positive definiteness follows by restriction at each embedding.
+The off-diagonal bilinear entries \(w_s\) may be outside \(\OO\).
+For any two distinct positions \(i,j\), the vector
+\(\mathbf e_i-\mathbf e_j\) represents \(w_i+w_j\). The two
+positions may carry equal weights.
+
+\begin{proposition}[Progressions]\label{prop:runs}
+Suppose a finite collection of arithmetic progressions in \(\OO^+\),
+of lengths \(l_1,\ldots,l_b\), covers \(\At^+(\OO)\) up to
+multiplication by \(U^+\). Then
+\[
+                    m(\OO)\ll_e\sum_{j=1}^b\sqrt{l_j}.
+\]
+\end{proposition}
+
+\begin{proof}
+Consider \(c+iu\), \(0\le i<l\), with \(c,u\in\OO\).
+Let \(d=\lfloor(l-1)/2\rfloor\), \(h=\lceil\sqrt{d+1}\rceil\), and
+\[
+ S_0=\{0,\ldots,\min(d,h-1)\}\cup
+          \{jh:0\le j\le\lfloor d/h\rfloor\},
+ \qquad S=S_0\cup(d-S_0).
+\]
+Division by \(h\) realizes \(0,\ldots,d\) as sums of two members of
+\(S_0\), and reflection realizes \(d,\ldots,2d\). Use two separate
+copies of the weights \(c/2+ju\), \(j\in S\), in \eqref{eq:block}.
+Twice each weight is a progression value, so positivity holds. The
+two copies allow repeated indices in the sums. If \(l\) is even,
+adjoin the last value \(c+(l-1)u\) as a unary coefficient. This also
+works for \(l=1,2\), and the rank is \(O(\sqrt l)\).
+Take the orthogonal sum over the progressions and scale copies by
+representatives of \(U^+/U^2\), of which there are \(2^e/t\).
+Apply Lemma~\ref{lem:mid}.
+\end{proof}
+
+\subsection{The trace comparison}
+We recall the trace argument from \cite[\S7.1]{KT} to specify the
+lower constants and the role of distinctness. Suppose
+\(\alpha_1,\ldots,\alpha_n\in\OO^+\) are \emph{distinct} and that
+for a single totally positive \(\delta\in\OO^\vee\) one has
+\(\Tr(\delta\alpha_j)=1\) for every \(j\). A form of rank \(m_0\)
+representing them gives a positive definite trace form
+\(q=\Tr(\delta Q)\) on the underlying additive lattice of rank
+\(R=em_0\), also for a projective module. If \(Q\) is classical,
+the representing vectors have length one for \(q\) and are pairwise
+orthogonal. Their scalar products are integers and the equality
+case in Cauchy--Schwarz would identify two vectors up to sign.
+Thus \(n\le R\).
+
+For unrestricted \(Q\), \(2q\) gives an even integral lattice with
+at least \(2n\) vectors of squared length two, including both signs.
+Such vectors form a simply laced root system in their span, since
+the reflections preserve the lattice. In the ADE classification
+the numbers of roots for \(A_j,D_j\) are \(j(j+1),2j(j-1)\),
+and those for \(E_6,E_7,E_8\) are \(72,126,240\), respectively.
+Summing over components gives
+\begin{equation}\label{eq:roots}
+                    2n\le R\max(30,2R).
+\end{equation}
+In particular \(m_0\gg_e\sqrt n\).
+
+\begin{remark}\label{rem:distinct}
+For the lower bound take the longest run of distinct values with a
+common totally positive trace-one functional as above. Its length
+\(n\) gives \(m(\OO)\gg_e\sqrt n\) by \eqref{eq:roots}. If the
+number of progressions is bounded and one of maximum length has
+these properties, the upper and lower orders agree. A constant progression
+can be repeated arbitrarily often in Proposition~\ref{prop:runs}
+and contributes only one value to this lower bound.
+In real quadratic fields the semiconvergents give progressions of
+indecomposables. One takes a doubled period for odd period length
+when passing to positive units. See \cite[proof of Theorem~10]{BK}
+and \cite[Proposition~3.1 and \S7.3]{KT}.
+\end{remark}
+
+\subsection{The Shanks triangle}
+We now prove the family assertions of Theorem~\ref{thm:C}.
+The polynomial \(f_a\) has no rational root, and its discriminant
+is \((a^2+3a+9)^2\). Its roots lie in
+\((-\infty,-1),(-1,0),(1,\infty)\), by its signs at \(-1,0,1\)
+and at infinity. The cubic is cyclic by the square discriminant.
+Its three roots are units with signatures obtained by rotating
+\((+,-,-)\). They generate all even-parity signatures and adjoining
+\(-1\) gives all eight. By \eqref{eq:narrow}, \(U^+=U^2\).
+
+For the rest of this section assume \(\OO=\Z[\rho]\).
+Then the polynomial discriminant equals \(D\). The assumption holds
+in particular when \(a^2+3a+9\) is squarefree, which occurs for a
+positive density of parameters \cite[p.~2]{KT}. By Kala and
+Tinkov\'a \cite[Theorem~1.2]{KT}, the positive indecomposables,
+up to positive units, are \(1\), \(1+\rho+\rho^2\), and
+\begin{equation}\label{eq:triangle}
+ -v-w\rho+(v+1)\rho^2,\quad
+ 0\le v\le a,\quad v(a+2)+1\le w\le(v+1)(a+1).
+\end{equation}
+Put \(x_1=v,\ x_2=w-v(a+2)-1,\ x_3=a-x_1-x_2\). These are all
+triples of nonnegative integers of sum \(a\). The value is
+\begin{equation}\label{eq:affine}
+ C+x_1 P+x_2 S,\qquad
+ C=\rho^2-\rho,\quad P=\rho^2-(a+2)\rho-1,\quad S=-\rho .
+\end{equation}
+Let \(V_i\) be its value at \(a\mathbf e_i\), so the triple gives
+\(\sum_i x_iV_i/a\). All vertices are totally positive and
+\((V_j-V_i)/a\in\OO\).
+
+For each \(i=1,2,3\) take one form \eqref{eq:block} with two lists
+of weights, one for each \(j\ne i\),
+\begin{equation}\label{eq:weights}
+ w_{ij}(t)=\frac{V_i}{2}+t\frac{V_j-V_i}{a},\qquad
+              0\le t\le\lfloor a/2\rfloor .
+\end{equation}
+These have the same residue modulo \(\OO\) within the form.
+Twice each weight is the convex combination
+\((1-2t/a)V_i+(2t/a)V_j\), hence strictly positive.
+Given a triple, take \(i\) at a largest coordinate. Neither of the
+other coordinates exceeds \(\lfloor a/2\rfloor\), since otherwise
+two coordinates would exceed \(a/2\). For the remaining indices
+\(j,k\) the represented sum is
+\[
+ w_{ij}(x_j)+w_{ik}(x_k)
+   =V_i+\frac{x_j(V_j-V_i)+x_k(V_k-V_i)}{a}
+   =\sum_{\nu=1}^3\frac{x_\nu V_\nu}{a}.
+\]
+The positions are distinct even when \(x_j=x_k=0\). This proves
+coverage for both parities of \(a\), including tied maxima.
+The rank of each form is \(2\lfloor a/2\rfloor+1\). Adjoin the two
+exceptional unary coefficients and use \(U^+=U^2\) and
+Lemma~\ref{lem:mid}. The resulting universal rank is
+\[
+     32\big(3(2\lfloor a/2\rfloor+1)+2\big)\le32(3(a+1)+2).
+\]
+
+\subsection{The lower constants for the cubic}
+For clarity we detail the trace count of
+\cite[Lemma~5.1 and \S\S5.1, 7.2]{KT}.
+Take the linear functional \(\lambda\) with values \(1,0,1\) on
+\(1,\rho,\rho^2\). Since this is an integral basis there is
+\(\delta\in\OO^\vee\) with \(\lambda(z)=\Tr(\delta z)\).
+The cubic relation gives
+\[
+ (\lambda(\rho^{i+j}))_{0\le i,j\le2}
+  =\begin{pmatrix}
+    1&0&1\\ 0&1&a+1\\ 1&a+1&a^2+2a+3
+   \end{pmatrix}.
+\]
+Its leading minors are \(1,1,1\). By congruence with
+\(\diag(\delta_i)\) through the embedding matrix, \(\delta\) is
+totally positive. The triangle contains \((a+1)(a+2)/2\) distinct
+integers on which \(\lambda\) equals one. Three further such integers are
+\[
+       1,\qquad \rho^2,\qquad
+       \big(\rho^2-(a+1)\rho-1\big)^2
+       =-(a+1)-(a^2+3a+3)\rho+(a+2)\rho^2 .
+\]
+They are totally positive squares, distinct from each other and
+from \eqref{eq:triangle} by their coefficients. Hence
+\(n=(a^2+3a+8)/2\). The classical comparison gives rank at least
+\(n/3\). For \(a\ge21\) one has \(2n\ge512>15\cdot30\), forcing
+\(R\ge16\) in \eqref{eq:roots}. Thus \(n\le R^2\) and the
+unrestricted rank is at least \(\sqrt n/3\).
+The diagonal upper bound \(3(a^2+3a+6)\) is the construction in
+\cite[Theorem~1.1 and \S7.2]{KT}. This proves \eqref{eq:sh-gen}
+and \eqref{eq:sh-cl}, and \(D\asymp a^4\) gives the stated separation.
+
+\section{Comparable values and the regulator}\label{sec:reg}
+
+We now prove \eqref{eq:reg}. The construction in \eqref{eq:block}
+can represent a small neighborhood of an integral center. A larger
+neighborhood will be used to bound the required rank.
+
+\subsection{The local construction}
+For a totally positive \emph{integral} center \(\alpha\in\OO^+\)
+put
+\[
+ M_\alpha=\diag(\alpha_i^{-1})\OO,\qquad
+ N_\alpha=\#\{u\in M_\alpha:\norm u_\infty\le1/4\}.
+\]
+
+\begin{lemma}\label{lem:local}
+There is \(0<\eps_e<1/4\) depending only on \(e\) such that, for
+every \(\alpha\in\OO^+\), a single unrestricted form of rank
+\(O_e(\sqrt{N_\alpha})\) represents every \(\beta\in\OO\) with
+\begin{equation}\label{eq:close}
+          \abs{\beta_i/\alpha_i-1}\le\eps_e\qquad(1\le i\le e).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the basis in Lemma~\ref{lem:basis} for \(M_\alpha\).
+For \(i\le j\) one has \(h_i/h_j\le(2/\sqrt3)^{j-i}\),
+whence \(\norm{v_i}_2\le c_e h_i\) by size reduction.
+If \(\norm{\sum n_i v_i}_\infty\le\eps\), projection on the
+\(i\)-th orthogonal axis gives
+\[
+   \abs{n_i}\le\frac{\sqrt e\,\eps}{h_i}
+                     +\tfrac12\sum_{j>i}\abs{n_j}.
+\]
+Since \(h_j^{-1}\le(2/\sqrt3)^{j-i}h_i^{-1}\) for \(j>i\), descending
+induction in at most \(e\) steps gives \(\abs{n_i}\le b_e\eps/h_i\).
+Choose \(\eps_e\) so small that
+\(e c_e b_e\eps_e\le1/4\), and put
+\(m_i=\lfloor b_e\eps_e/h_i\rfloor\). Then
+\begin{equation}\label{eq:digits}
+ \sum_i m_i\norm{v_i}_2\le1/4,\qquad
+ \prod_i(2m_i+1)\le N_\alpha .
+\end{equation}
+Indeed every tuple in the coefficient box maps to the \(1/4\)-box,
+and the basis makes this map injective.
+
+For \(\beta\) as in \eqref{eq:close}, integrality of the center gives
+\(\beta-\alpha\in\OO\). Thus the vector
+\((\beta_i/\alpha_i-1)_i\) belongs to \(M_\alpha\) and has integral
+basis coordinates \(\abs{n_i}\le m_i\).
+Divide \(\abs{n_i}\) by \(\lceil\sqrt{m_i+1}\rceil\) and restore
+the sign to the multiple and the remainder. Each belongs to a list
+of \(O(\sqrt{m_i+1})\) integers of absolute value at most \(m_i\),
+also when \(m_i=0\). Take the Cartesian product of the multiple
+lists and separately that of the remainder lists. By \eqref{eq:digits}
+each product has size \(O_e(\sqrt{N_\alpha})\) and maps into the
+\(1/4\)-box of \(M_\alpha\).
+
+Undoing the scaling gives two lists of integers \(p,q\in\OO\).
+Every target has the form \(\alpha+p+q\), with
+\(\abs{p_i},\abs{q_i}\le\alpha_i/4\). Use the two lists
+\(\alpha/2+p,\alpha/2+q\) as separate positions in \eqref{eq:block}.
+The weights are totally positive with common residue modulo \(\OO\).
+This proves the lemma.
+\end{proof}
+
+\subsection{Summing the local ranks}
+Use the quotient Euclidean distance on \(\R^e/\Lambda\), where
+\(\Lambda=\ell(U^2)\) as in \eqref{eq:volume}. Every nonidentity
+positive unit \(u\) has \(\norm{\ell(u)}_2\ge\log 2\).
+Otherwise all conjugates of \(u-1\) have absolute value less than
+one, impossible for a nonzero algebraic integer.
+
+For \(\alpha\in\At^+(\OO)\) one has \(1\le N\alpha\le D\)
+by \cite[Theorem~5]{KY}. Indeed if \(N\alpha>D\), the box of
+half-lengths \(\sqrt{\alpha_i}\) still has volume greater than
+\(2^e\sqrt D\) after a small uniform shrinking. A nonzero point of
+\(\OO\) inside it squares to a strictly smaller positive integer
+at every embedding. Thus the log images of the atom orbits lie in
+a cylinder in \(\R^e/\Lambda\) with base \(H/\Lambda\) and axial
+coordinate
+\[
+ \frac{\langle\ell(\alpha),\one\rangle}{\sqrt e}
+       =\frac{\log N\alpha}{\sqrt e}
+       \in[0,(\log D)/\sqrt e].
+\]
+
+Choose \(0<\eta<(\log 2)/3\) so that \(\exp(\eta)-1\le\eps_e\).
+Take a maximal \(\eta\)-separated set of these images with integral
+atom representatives \(\alpha_1,\ldots,\alpha_J\). The set of
+orbits is finite by Theorem~\ref{thm:B}. Balls of radius \(\eta/3\)
+around the chosen images are embedded and disjoint. Enlarging the
+axial interval at both ends by \(\eta/3\) and using
+\eqref{eq:volume} gives
+\begin{equation}\label{eq:centers}
+              J\ll_e (1+R_K)L_D .
+\end{equation}
+Maximality ensures that each positive atom has a square-unit translate
+satisfying \eqref{eq:close} at one of these centers.
+
+For \(u\) counted by \(N_{\alpha_j}\), the element \(\beta\) with
+coordinates \(\beta_i=(\alpha_j)_i(1+u_i)\) lies in \(\OO^+\),
+since \(u\in M_{\alpha_j}\). Its ratios to the center lie in
+\([3/4,5/4]\), so Lemma~\ref{lem:witness} implies
+\(\beta\in\mathcal F(2B_e)\). Moreover
+\(\norm{\ell(\beta)-\ell(\alpha_j)}_2\le\sqrt e\log(4/3)\).
+
+Fix one representative \(\beta_0\) of an orbit occurring in these
+counts. For each occurrence write \(\beta_0=u'\beta\) with
+\(u'\in U^2\) and lift the center to
+\(\ell(\alpha_j)+\ell(u')\) in \(\R^e\). These lifts lie in one
+fixed-radius ball about \(\ell(\beta_0)\). Lifts of different
+centers are at least \(\eta\) apart by the quotient distance.
+Distinct occurrences for the same center have distinct \(\beta\)
+and thus distinct \(u'\), giving separation at least \(\log 2\).
+Packing bounds the total multiplicity of this orbit by \(O_e(1)\).
+It follows from \eqref{eq:near} that
+\begin{equation}\label{eq:sumN}
+          \sum_{j=1}^J N_{\alpha_j}\ll_e\sqrt D\,L_D^{C_e}.
+\end{equation}
+
+By Lemma~\ref{lem:local} the orthogonal sum of the local forms
+represents a member of every positive atom orbit. Apply
+Lemma~\ref{lem:mid}, Cauchy--Schwarz, \eqref{eq:centers} and
+\eqref{eq:sumN} to get
+\[
+ m(\OO)\ll_e\sum_{j=1}^J\sqrt{N_{\alpha_j}}
+ \le\left(J\sum_{j=1}^J N_{\alpha_j}\right)^{1/2}
+ \ll_e D^{1/4}\sqrt{1+R_K}\,L_D^{(C_e+1)/2}.
+\]
+This completes the proof of Theorem~\ref{thm:C}.
+
+\section{Exact finite checks}\label{sec:tests}
+
+The companion program \texttt{verify\_certificates.py} uses integers
+and rational intervals. We describe two different enumerations, since
+a trace bound alone need not meet every unit orbit. The estimates
+above are independent of the computations.
+
+\subsection{Trace balls}
+For the trace Gram matrix \(G\) of an ideal basis, every coefficient
+vector \(x\) in \(x^{\mathsf T}Gx\le T\) satisfies
+\(x_i^2\le T(G^{-1})_{ii}\). The program determines signatures by
+isolating the roots of the defining polynomial and evaluating by
+interval arithmetic. A same-orthant summand is strictly smaller in
+every absolute embedding, so the ball contains all possible summands.
+For each atom it finds a signed witness in the trace dual and checks
+\(\Tr((\alpha\delta)^2)\le B_e^2\), the two integral factors in
+\eqref{eq:factor}, containment and determinant norms. The ten cases
+include two Shanks cubics, two totally real quartics and both
+\(\OO\) and the nonprincipal ideal \((2,\sqrt{10})\) in
+\(\Q(\sqrt{10})\). Among \(1958\) nonzero elements there are \(862\)
+signed atoms. Of the selected witnesses \(826\) have mixed signs.
+The choice of such a witness does not exclude other witnesses.
+
+\subsection{Complete quadratic orbits}
+Let \(d=3,10\), so \(\OO=\Z[\sqrt d]\). The respective fundamental
+units are \(\epsilon=2+\sqrt3,3+\sqrt{10}\). Indeed a smaller unit
+\(1<x+y\sqrt d<\epsilon\) would have
+\(0<y<(\epsilon+1)/(2\sqrt d)<2\), and \(x^2=d\pm1\) leaves
+no smaller choice. Put \(E=\epsilon^2=R+Q\sqrt d\).
+The absolute embedding ratio is multiplied by \(E^2\) under \(E\),
+so each orbit has exactly one representative with
+\[
+         E^{-1}\le\abs{\alpha_1/\alpha_2}<E .
+\]
+In \(J=(h,\sqrt d)\), with \(h=1\) or with \(d=10,h=2\),
+the elements \(\pm h,\pm\sqrt d\) meet all four orthants and have
+both magnitudes at most \(\sqrt d\). Some magnitude of an atom is
+therefore at most \(\sqrt d\), so after reduction the other is at
+most \(E\sqrt d<2R\sqrt d\). It suffices to enumerate
+\(\Tr(\alpha^2)\le d(1+4R^2)\). Within each orthant, sort by first
+absolute coordinate and take strict lower records of the second,
+then restrict the ratio. This detects exactly the atoms, since
+there are no coordinate ties and any smaller summand is still in
+the ball. The counts modulo \(U^2\) are
+\[
+\begin{array}{c|r|rrrr}
+ (d,h)&\text{nonzero points in ball}&--&-+&+-&++\\ \hline
+ (3,1)&532&2&4&4&2\\
+ (10,1)&7170&6&6&6&6\\
+ (10,2)&3592&4&4&4&4
+\end{array}
+\]
+
+The Minkowski class bound is \(\sqrt D/2\), less than \(2\) and
+\(4\), respectively. At \(d=10\) the unique prime \(J\) above
+\(2\) satisfies \(J^2=(2)\). It is nonprincipal since norm \(\pm2\)
+is impossible modulo \(5\). The two primes above \(3\) pair with
+\(J\) in the principal ideals \((2\pm\sqrt{10})\) of norm \(6\).
+This exhausts the ordinary classes. Hence
+\[
+      A(\Q(\sqrt3))=12,\qquad A(\Q(\sqrt{10}))=40 .
+\]
+Here \(t=2,4\), respectively, in agreement with \eqref{eq:narrow}.
+
+\subsection{Constructions}
+The checks also cover the prime-power inequalities, the midpoint
+optimization, progressions of lengths \(1\) through \(512\), and
+the two lists of Lemma~\ref{lem:local} in quadratic examples.
+For \eqref{eq:weights} the program compares the represented sums
+with all \(47904\) triples for \(1\le a\le64\), checking positivity
+by trace matrices and integrality by the common residue.
+These last identities are tested in the polynomial orders.
+The universality assertion in Theorem~\ref{thm:C} for Shanks fields
+requires the stated maximality hypothesis.
+
+\subsection*{Use of generative AI}
+The author used generative AI tools for mathematical exploration,
+checking of proofs, editing of the manuscript, and preparation of the
+companion verification code. The author takes responsibility for
+the content of this paper.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BK}
+V. Blomer and V. Kala,
+\emph{On the rank of universal quadratic forms over real quadratic fields},
+\arxiv{1705.03671v2} (2017).
+
+\bibitem{Dot}
+M. Dot,
+\href{https://hexagonmath.org/pdf/2611.00953v1}{\emph{Kim's universal
+octonary form over real quadratic orders}},
+Hexagon 2611.00953v1 (2026).
+
+\bibitem{GMT}
+D. Gil-Mu\~noz and M. Tinkov\'a,
+\emph{Additive structure of non-monogenic simplest cubic fields},
+\arxiv{2212.00364v2} (2022, revised 2025).
+
+\bibitem{Gr}
+R. Griffon,
+\emph{A Brauer--Siegel theorem for Fermat surfaces over finite fields},
+\arxiv{1612.08721v2} (2016, revised 2017).
+
+\bibitem{Kala}
+V. Kala,
+\emph{Universal quadratic forms and indecomposables in number fields:
+A survey}, \arxiv{2301.13222v3} (2023).
+
+\bibitem{KKOY}
+V. Kala, S. D. Kominers, M. Oller and P. Yatsyna,
+\emph{Kitaoka's Conjecture on universal quadratic forms is true},
+\arxiv{2611.37744v2} (revised December 14, 2026).
+
+\bibitem{KM}
+V. Kala and S. H. Man,
+\emph{Sails for universal quadratic forms},
+\arxiv{2403.18390v2} (2024, revised 2025).
+
+\bibitem{KMVY}
+V. Kala, S. H. Man, R. Visser and P. Yatsyna,
+\emph{Explicit Tartakowsky theorem and universality criterion sets
+over totally real number fields},
+\arxiv{2611.21117v1} (November 16, 2026).
+
+\bibitem{KR}
+V. Kala and R. Roy,
+\emph{The addition on totally positive integers uniquely determines
+the totally real number field}, \arxiv{2609.09346v1} (2026).
+
+\bibitem{KT}
+V. Kala and M. Tinkov\'a,
+\emph{Universal quadratic forms, small norms and traces in families
+of number fields}, \arxiv{2005.12312v1} (2020).
+
+\bibitem{KY}
+V. Kala and P. Yatsyna,
+\emph{On Kitaoka's conjecture and lifting problem for universal
+quadratic forms}, \arxiv{2110.06260v2} (2021, revised 2022).
+
+\bibitem{MPY}
+S. H. Man, Z. Pezlar and P. Yatsyna,
+\emph{Geometric bounds on norms of signed indecomposable integers},
+\arxiv{2610.18737v1} (October 13, 2026).
+
+\bibitem{Y}
+P. Yatsyna,
+\emph{Universal quadratic forms have unbounded rank in every degree},
+\arxiv{2611.39917v1} (November 29, 2026).
+
+\end{thebibliography}
+\end{document}
