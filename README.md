@@ -4,7 +4,7 @@
 
 [zabc@njtech.edu.cn](mailto:zabc@njtech.edu.cn) | [ORCID 0009-0001-2523-700X](https://orcid.org/0009-0001-2523-700X)
 
-[Read the paper](main.pdf) | [TeX source](main.tex) | [Exact checks](verify_certificates.py) | [Citation](CITATION.cff)
+[Read the paper](main.pdf) | [TeX source](main.tex) | [Exact checks](verify_certificates.py) | [Citation](CITATION.cff) | [DOI 10.5281/zenodo.25396144](https://doi.org/10.5281/zenodo.25396144) | [GitHub](https://github.com/shiwei-math/universal-quadratic-forms-discriminant-rank)
 
 ## Theorem A. Classical and diagonal ranks
 
